@@ -1,0 +1,7 @@
+com/matkac/checkers/core/model/Color.class
+com/matkac/checkers/core/model/Piece.class
+com/matkac/checkers/core/model/Tile.class
+com/matkac/checkers/core/model/PieceType.class
+com/matkac/checkers/core/model/BoardFactory.class
+com/matkac/checkers/core/model/Board.class
+com/matkac/checkers/core/model/Position.class
