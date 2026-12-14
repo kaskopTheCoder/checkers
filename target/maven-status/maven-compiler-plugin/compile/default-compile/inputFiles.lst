@@ -6,3 +6,9 @@
 /home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/model/PieceType.java
 /home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/model/Position.java
 /home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/model/Tile.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/ClassicRuleSet.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/MoveRule.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/RuleSet.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/SimpleCaptureRule.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/SimpleMoveRule.java
+/home/kacper/Desktop/checkers/src/main/java/com/matkac/checkers/core/rules/ValidationResult.java

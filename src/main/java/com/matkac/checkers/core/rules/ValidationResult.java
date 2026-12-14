@@ -4,15 +4,15 @@ import com.matkac.checkers.core.model.Position;
 
 public record ValidationResult(boolean valid, String reason, Position capturedAt) {
 
-    public ValidationResult success() {
+    public static ValidationResult success() {
         return new ValidationResult(true, null, null);
     }
 
-    public ValidationResult successWithCapture(Position capturePos) {
+    public static ValidationResult successWithCapture(Position capturePos) {
         return new ValidationResult(true, null, capturePos);
     }
 
-    public ValidationResult error(String reasonMess) {
+    public static ValidationResult error(String reasonMess) {
         return new ValidationResult(false, reasonMess, null);
     }
 

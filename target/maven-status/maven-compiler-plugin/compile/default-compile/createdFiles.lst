@@ -1,8 +1,14 @@
 com/matkac/checkers/core/model/Color.class
+com/matkac/checkers/core/rules/ClassicRuleSet.class
 com/matkac/checkers/core/model/Piece.class
+com/matkac/checkers/core/rules/ValidationResult.class
+com/matkac/checkers/core/rules/MoveRule.class
 com/matkac/checkers/core/model/Tile.class
 com/matkac/checkers/core/model/Move.class
 com/matkac/checkers/core/model/PieceType.class
 com/matkac/checkers/core/model/BoardFactory.class
+com/matkac/checkers/core/rules/SimpleMoveRule.class
+com/matkac/checkers/core/rules/RuleSet.class
+com/matkac/checkers/core/rules/SimpleCaptureRule.class
 com/matkac/checkers/core/model/Board.class
 com/matkac/checkers/core/model/Position.class
