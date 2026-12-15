@@ -33,10 +33,17 @@ public class GameSession {
     public synchronized void handleMove(PlayerConnection player, String moveText) {
         if (status != SessionStatus.PLAYING) { player.send(new Message(MessageType.ERROR, "Gra jeszcze się nie zaczęła")); return; }
         Move move;
-        try { move = Move.parse(moveText); }
-        catch (IllegalArgumentException e) { player.send(new Message(MessageType.ERROR, e.getMessage())); return; }
+        try {
+            move = Move.parse(moveText);
+
+        } catch (IllegalArgumentException e) {
+            player.send(new Message(MessageType.ERROR, e.getMessage())); return;
+        }
         MoveResult result = game.makeMove(colorOf(player), move);
-        if (!result.success()) { player.send(new Message(MessageType.ERROR, result.message())); return; }
+
+        if (!result.success()) {
+            player.send(new Message(MessageType.ERROR, result.message())); return;
+        }
         // wzorzec Observer: wysyłamy ruch do obu graczy
         Message moveMessage = new Message(MessageType.MOVE, moveText.strip().toUpperCase());
         white.send(moveMessage);
