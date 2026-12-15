@@ -1,7 +1,9 @@
 package com.matkac.checkers.client;
 
 import java.util.Scanner;
-
+/**
+ * Console implementation of GameView (MVC/MVP, View).
+ */
 public class ConsoleView implements GameView {
 
     private final Scanner scanner = new Scanner(System.in);

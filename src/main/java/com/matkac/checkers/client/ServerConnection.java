@@ -12,6 +12,11 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Network part of the client (MVC/MVP).
+ * Hides the socket, so the controller uses only Message objects.
+ * receive() returns null when the server closes the connection.
+ */
 public class ServerConnection {
 
     private final String host;
@@ -35,7 +40,6 @@ public class ServerConnection {
         out.println(MessageSerializer.serialize(message));
     }
 
-    /** Czeka na wiadomość od serwera. Zwraca null, gdy serwer zamknął połączenie. */
     public Message receive() throws IOException {
         String line = in.readLine();
         if (line == null) {

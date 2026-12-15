@@ -12,12 +12,16 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
-/** Obsługuje jednego klienta (osobny wątek). Wzorzec Adapter: wysyła do klienta przez SocketPlayerConnection. */
-public class ClientHandler implements Runnable {
+/**
+ * Serves one client in its own thread.
+ * Sends through the PlayerConnection adapter,
+ * so game logic never touches the socket.
+ * Only parses and passes messages on: rules are checked in GameSession.
+ */public class ClientHandler implements Runnable {
 
     private final Socket socket;
     private final Lobby lobby;
-    private GameSession session; // null, dopóki gracz nie wpisze join
+    private GameSession session;
 
     public ClientHandler(Socket socket, Lobby lobby) {
         this.socket = socket;
@@ -49,7 +53,6 @@ public class ClientHandler implements Runnable {
         System.out.println("Klient się rozłączył");
     }
 
-    // co zrobić z wiadomością zależnie od jej typu
     private void handle(Message message, PlayerConnection connection) {
         switch (message.type()) {
             case JOIN -> {

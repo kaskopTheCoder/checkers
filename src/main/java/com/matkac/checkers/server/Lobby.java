@@ -1,7 +1,10 @@
 package com.matkac.checkers.server;
 
-/** Poczekalnia: łączy graczy w pary. Wzorzec Facade: serwer woła tylko join(), a parowanie jest schowane w środku. */
-public class Lobby {
+/**
+ * Pattern: Facade.
+ * The server calls only join(); pairing players is hidden inside.
+ * join() is synchronized, because many client threads call it at once.
+ */public class Lobby {
 
     private GameSession waitingSession;
 

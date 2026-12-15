@@ -4,7 +4,12 @@ import com.matkac.checkers.protocol.Message;
 import com.matkac.checkers.protocol.MessageType;
 
 import java.io.IOException;
-
+/**
+ * Pattern: MVC/MVP (Controller).
+ * Player input goes to the server, server messages go to the view.
+ * A separate thread receives messages, so waiting for input does not block output.
+ * No game logic here: the server validates moves.
+ */
 public class ClientController {
 
     private final ServerConnection connection;
@@ -20,12 +25,10 @@ public class ClientController {
         connection.connect();
         view.showMessage("Połączono z serwerem. Wpisz: join, ruch (np. A3-B4) albo quit.");
 
-        // osobny wątek odbiera wiadomości z serwera
         Thread receiver = new Thread(this::receiveMessages);
         receiver.setDaemon(true);
         receiver.start();
 
-        // główny wątek czyta, co wpisuje gracz
         String input;
         while ((input = view.readInput()) != null) {
             if (input.equalsIgnoreCase("quit")) {

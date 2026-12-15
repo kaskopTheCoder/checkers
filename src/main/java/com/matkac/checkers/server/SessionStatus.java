@@ -1,7 +1,10 @@
 package com.matkac.checkers.server;
 
-/** Wzorzec State (uproszczony): stan sesji decyduje, co wolno zrobić; enum zamiast osobnych klas. */
-public enum SessionStatus {
-    WAITING,   // jest jeden gracz, czekamy na drugiego
-    PLAYING    // jest dwóch graczy, gra trwa
+/**
+ * Pattern: State (simplified). Moves are accepted only while PLAYING.
+ * WAITING = one player, PLAYING = two players.
+ * Why an enum: two states, no state-specific behavior.
+ */public enum SessionStatus {
+    WAITING,
+    PLAYING
 }

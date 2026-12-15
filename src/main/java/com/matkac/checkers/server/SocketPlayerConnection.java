@@ -5,7 +5,11 @@ import com.matkac.checkers.protocol.MessageSerializer;
 
 import java.io.PrintWriter;
 
-/** Wzorzec Adapter: zamienia Message na tekst i wysyła go przez gniazdo. */
+/**
+ * Pattern: Adapter.
+ * Adapts a socket PrintWriter to PlayerConnection:
+ * Message -> text -> socket.
+ */
 public class SocketPlayerConnection implements PlayerConnection {
 
     private final PrintWriter out;

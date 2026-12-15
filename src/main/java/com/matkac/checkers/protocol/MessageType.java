@@ -1,10 +1,15 @@
 package com.matkac.checkers.protocol;
-
+/**
+ * Message types of the line protocol ("TYPE payload").
+ * From client: JOIN, MOVE.
+ * From server: START, ERROR, INFO, and MOVE (confirmation to both players).
+ * STATE is reserved for sending the board.
+ */
 public enum MessageType {
-    JOIN,   // klient chce dołączyć do gry
-    START,  // serwer: start gry
-    MOVE,   // klient wysyła ruch
-    STATE,  // serwer wysyła stan planszy
-    ERROR,  // serwer wysyła komunikat o błędzie
-    INFO    // zwykła informacja
+    JOIN,
+    START,
+    MOVE,
+    STATE,
+    ERROR,
+    INFO
 }

@@ -10,9 +10,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests GameSession without a network.
+ * FakeConnection (Adapter) stores messages in a list.
+ * Covers: start, turns, bad format, wrong turn (error only for the sender).
+ */
 class GameSessionTest {
 
-    // atrapa: zamiast wysyłać po sieci, zapisuje wiadomości na liście
     private static class FakeConnection implements PlayerConnection {
         final List<Message> received = new ArrayList<>();
 
@@ -75,10 +79,10 @@ class GameSessionTest {
         GameSession session = startedSession(white, black);
         int whiteCount = white.received.size();
 
-        session.handleMove(black, "B6-A5"); // czarny próbuje zacząć
+        session.handleMove(black, "B6-A5");
 
         assertEquals(MessageType.ERROR, black.last().type());
-        assertEquals(whiteCount, white.received.size()); // biały nic nie dostał
+        assertEquals(whiteCount, white.received.size());
     }
 
     @Test
@@ -91,7 +95,7 @@ class GameSessionTest {
         session.handleMove(black, "B6-A5");
         assertEquals(new Message(MessageType.MOVE, "B6-A5"), white.last());
 
-        session.handleMove(black, "A5-B4"); // znowu czarny, a teraz kolej białego
+        session.handleMove(black, "A5-B4");
         assertEquals(MessageType.ERROR, black.last().type());
     }
 

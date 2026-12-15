@@ -1,5 +1,9 @@
 package com.matkac.checkers.protocol;
-
+/**
+ * Pattern: Factory (static method).
+ * Builds a Message from a line "TYPE payload".
+ * Why: the text format is in one place. Unknown type -> IllegalArgumentException.
+ */
 public class MessageParser {
 
     public static Message parse(String line) {
@@ -9,7 +13,6 @@ public class MessageParser {
 
         String[] parts = line.strip().split(" ", 2);
 
-        // valueOf rzuci IllegalArgumentException, jeśli typ nie istnieje
         MessageType type = MessageType.valueOf(parts[0]);
 
         String payload = "";

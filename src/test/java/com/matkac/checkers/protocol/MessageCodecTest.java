@@ -5,6 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/**
+ * Tests serialize and parse: with and without payload,
+ * round trip, unknown type and empty line.
+ */
 class MessageCodecTest {
 
     @Test

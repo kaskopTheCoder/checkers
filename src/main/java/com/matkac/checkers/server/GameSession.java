@@ -7,8 +7,16 @@ import com.matkac.checkers.core.model.Move;
 import com.matkac.checkers.protocol.Message;
 import com.matkac.checkers.protocol.MessageType;
 
-/** Jedna gra dwóch graczy. Wzorce: State (pole status), Observer w prostej wersji (ruch idzie do obu graczy),
- *  Facade (ClientHandler rozmawia tylko z tą klasą, a ona z silnikiem Game). */
+/**
+ * One game of two players. First player is white, second is black.
+ * Patterns:
+ * - Facade: ClientHandler talks only to this class, it talks to Game.
+ * - State: the status field decides if moves are accepted.
+ * - Observer (simplified): an accepted move goes to both players.
+ *   Two fixed receivers, so no subscribe/unsubscribe is needed.
+ * The server is the authority: Game validates every move.
+ * Methods are synchronized, because players run in different threads.
+ */
 public class GameSession {
     private PlayerConnection white;
     private PlayerConnection black;
@@ -37,7 +45,6 @@ public class GameSession {
         catch (IllegalArgumentException e) { player.send(new Message(MessageType.ERROR, e.getMessage())); return; }
         MoveResult result = game.makeMove(colorOf(player), move);
         if (!result.success()) { player.send(new Message(MessageType.ERROR, result.message())); return; }
-        // wzorzec Observer: wysyłamy ruch do obu graczy
         Message moveMessage = new Message(MessageType.MOVE, moveText.strip().toUpperCase());
         white.send(moveMessage);
         black.send(moveMessage);
