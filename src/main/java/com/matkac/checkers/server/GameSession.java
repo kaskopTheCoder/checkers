@@ -48,6 +48,11 @@ public class GameSession {
         Message moveMessage = new Message(MessageType.MOVE, moveText.strip().toUpperCase());
         white.send(moveMessage);
         black.send(moveMessage);
+
+        Message boardStateMessage = new Message(MessageType.STATE, BoardDrawer.drawBoard(game.getBoard()));
+
+        white.send(boardStateMessage);
+        black.send(boardStateMessage);
     }
 
     private Color colorOf(PlayerConnection player) {
