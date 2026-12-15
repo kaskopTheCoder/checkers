@@ -28,6 +28,15 @@ class GameSessionTest {
         Message last() {
             return received.get(received.size() - 1);
         }
+        // last message of the given type (STATE can come after MOVE)
+        Message lastOfType(MessageType type) {
+            for (int i = received.size() - 1; i >= 0; i--) {
+                if (received.get(i).type() == type) {
+                    return received.get(i);
+                }
+            }
+            return null;
+        }
     }
 
     private GameSession startedSession(FakeConnection white, FakeConnection black) {
@@ -68,8 +77,19 @@ class GameSessionTest {
 
         session.handleMove(white, "a3-b4");
 
-        assertEquals(new Message(MessageType.MOVE, "A3-B4"), white.last());
-        assertEquals(new Message(MessageType.MOVE, "A3-B4"), black.last());
+        assertEquals(new Message(MessageType.MOVE, "A3-B4"), white.lastOfType(MessageType.MOVE));
+        assertEquals(new Message(MessageType.MOVE, "A3-B4"), black.lastOfType(MessageType.MOVE));
+    }
+    @Test
+    void acceptedMove_bothReceiveBoard() {
+        FakeConnection white = new FakeConnection();
+        FakeConnection black = new FakeConnection();
+        GameSession session = startedSession(white, black);
+
+        session.handleMove(white, "A3-B4");
+
+        assertEquals(MessageType.STATE, white.last().type());
+        assertEquals(MessageType.STATE, black.last().type());
     }
 
     @Test
@@ -93,8 +113,7 @@ class GameSessionTest {
 
         session.handleMove(white, "A3-B4");
         session.handleMove(black, "B6-A5");
-        assertEquals(new Message(MessageType.MOVE, "B6-A5"), white.last());
-
+        assertEquals(new Message(MessageType.MOVE, "B6-A5"), white.lastOfType(MessageType.MOVE));
         session.handleMove(black, "A5-B4");
         assertEquals(MessageType.ERROR, black.last().type());
     }
