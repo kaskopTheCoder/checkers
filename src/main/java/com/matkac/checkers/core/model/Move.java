@@ -4,7 +4,7 @@ package com.matkac.checkers.core.model;
 public record Move(Position from, Position to) {
 
     public Move {
-        if (from == null && to == null) {
+        if (from == null || to == null) {
 
             throw new IllegalArgumentException("[MOVE] Move needs both positions");
         }
