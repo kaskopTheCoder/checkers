@@ -1,0 +1,72 @@
+package com.matkac.checkers.server;
+
+import com.matkac.checkers.protocol.Message;
+import com.matkac.checkers.protocol.MessageType;
+
+/**
+ * Jedna gra dwóch graczy.
+ * Wzorce: State (pole status), Observer w prostej wersji (ruch idzie do obu graczy),
+ * Facade (ClientHandler rozmawia tylko z tą klasą).
+ */
+public class GameSession {
+
+    private PlayerConnection white;
+    private PlayerConnection black;
+    private PlayerConnection current; // czyja jest kolej
+    private SessionStatus status = SessionStatus.WAITING;
+
+    public SessionStatus getStatus() {
+        return status;
+    }
+
+    public boolean isFull() {
+        return white != null && black != null;
+    }
+
+    public synchronized void addPlayer(PlayerConnection player) {
+        if (white == null) {
+            white = player;
+            white.send(new Message(MessageType.INFO, "Czekaj na drugiego gracza"));
+        } else if (black == null) {
+            black = player;
+            start();
+        } else {
+            player.send(new Message(MessageType.ERROR, "Gra jest już pełna"));
+        }
+    }
+
+    private void start() {
+        status = SessionStatus.PLAYING;
+        current = white; // białe zaczynają
+        white.send(new Message(MessageType.START, "WHITE"));
+        black.send(new Message(MessageType.START, "BLACK"));
+    }
+
+    public synchronized void handleMove(PlayerConnection player, String moveText) {
+        if (status != SessionStatus.PLAYING) {
+            player.send(new Message(MessageType.ERROR, "Gra jeszcze się nie zaczęła"));
+            return;
+        }
+        if (player != current) {
+            player.send(new Message(MessageType.ERROR, "To nie Twoja kolej"));
+            return;
+        }
+        try {
+            MoveTextParser.parse(moveText); // tu później wejdzie silnik Kacpra
+        } catch (IllegalArgumentException e) {
+            player.send(new Message(MessageType.ERROR, e.getMessage()));
+            return;
+        }
+
+        // wzorzec Observer: wysyłamy ruch do obu graczy
+        Message move = new Message(MessageType.MOVE, moveText.strip().toUpperCase());
+        white.send(move);
+        black.send(move);
+
+        if (current == white) {
+            current = black;
+        } else {
+            current = white;
+        }
+    }
+}
