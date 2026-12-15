@@ -10,15 +10,16 @@ public class BoardDrawer {
 
     public static String drawBoard(Board board) {
         StringBuilder sb = new StringBuilder();
+        sb.append("|");
 
         appendColumnLabels(sb);
 
         for (int r = Position.MAX - 1; r >= 0; r--) {   // row 8 on top
-            sb.append(r + 1).append(' ');
+            sb.append(' ').append(r + 1).append(' ');
             for (int c = 0; c < Position.MAX; c++) {
                 sb.append(renderTile(board, new Position(c, r))).append(' ');
             }
-            sb.append(r + 1).append('\n');
+            sb.append(r + 1).append("|");
         }
 
         appendColumnLabels(sb);
@@ -30,7 +31,7 @@ public class BoardDrawer {
         for (int c = 0; c < Position.MAX; c++) {
             sb.append(' ').append((char) ('A' + c)).append("  ");
         }
-        sb.append('\n');
+        sb.append("|");
     }
 
     private static String renderTile(Board board, Position p) {

@@ -1,5 +1,6 @@
 package com.matkac.checkers.client;
 
+import com.matkac.checkers.client.view.BoardRenderer;
 import com.matkac.checkers.protocol.Message;
 import com.matkac.checkers.protocol.MessageType;
 
@@ -49,7 +50,11 @@ public class ClientController {
         try {
             Message message;
             while ((message = connection.receive()) != null) {
-                view.showMessage("Serwer: " + message.type() + " " + message.payload());
+                String payload = message.payload();
+                if (message.type() == MessageType.STATE) {
+                    payload = BoardRenderer.renderBoard(payload);
+                }
+                view.showMessage("Serwer: " + message.type() + " " + payload);
             }
             view.showMessage("Serwer zamknął połączenie.");
         } catch (IOException e) {
