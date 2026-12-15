@@ -2,7 +2,7 @@ package com.matkac.checkers.client;
 
 import java.io.IOException;
 
-public class ClientApp {
+public class    ClientApp {
 
     public static void main(String[] args) throws IOException {
         String host = "localhost";
