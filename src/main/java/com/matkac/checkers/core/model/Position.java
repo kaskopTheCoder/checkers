@@ -7,14 +7,14 @@ public record Position(int column, int row) {
     //parsing text input into Position class instance of int
     public static Position parse(String posInTxt) {
         if (posInTxt == null || posInTxt.length() != 2) {
-            throw new IllegalArgumentException("Wrong format of position typed: " + posInTxt);
+            throw new IllegalArgumentException("[POSITION] Wrong format of position typed: " + posInTxt);
         }
 
         char c = Character.toUpperCase(posInTxt.charAt(0));
         char r = Character.toUpperCase(posInTxt.charAt(1));
 
         if (c < 'A' || c > 'H' || r < '1' || r > '8') {
-            throw new IllegalArgumentException("Wrong position typed: " + posInTxt);
+            throw new IllegalArgumentException("[POSITION] Wrong position typed: " + posInTxt);
         }
 
         return new Position(c - 'A', r - '1');
