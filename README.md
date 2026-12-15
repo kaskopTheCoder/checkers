@@ -2,7 +2,7 @@
 
 Client–server checkers (8x8) played in the console.
 Course: *Technologie programowania – 2026, Lista 4*.
-Repository: https://github.com/kaskopTheCoder/checkers
+Repository: https://github.com/kaskopTheCoder/checkers/tree/mateusz
 
 | Author | Part |
 | --- | --- |
