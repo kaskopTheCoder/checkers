@@ -1,6 +1,7 @@
 package com.matkac.checkers.server;
 
 import com.matkac.checkers.core.game.Game;
+import com.matkac.checkers.core.game.MoveResult;
 import com.matkac.checkers.core.model.Move;
 import com.matkac.checkers.protocol.Message;
 import com.matkac.checkers.protocol.MessageType;
@@ -51,12 +52,19 @@ public class GameSession {
             return;
         }
         if (player != current) {
-            player.send(new Message(MessageType.ERROR, "To nie Twoja kolej"));
+            player.send(new Message(MessageType.ERROR, "To nie Twoja kolej")); //TODO: Do wyjebania
             return;
         }
         try {
             Move inGameMove = Move.parse(moveText); // Sprawdz tutaj cos takiego myslkalem ze najpierw parsujemy ten move
-            game.makeMove()
+            MoveResult result = game.makeMove(//TODO: Dodaj inGameMove i jak wyciagnac kolor)
+
+                    //TODO: Dodaj walidacje ze jak jest success w make move to w takim razie jest dalej gra jak error to ma powtórzyc
+                    if(result.success()) {
+                        //NIechdalej idzie gra
+            }else {
+                        //ma ponowic ruch
+            }
         } catch (IllegalArgumentException e) {
             player.send(new Message(MessageType.ERROR, e.getMessage()));
             return;
