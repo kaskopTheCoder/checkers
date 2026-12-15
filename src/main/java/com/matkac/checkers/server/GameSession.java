@@ -1,5 +1,7 @@
 package com.matkac.checkers.server;
 
+import com.matkac.checkers.core.game.Game;
+import com.matkac.checkers.core.model.Move;
 import com.matkac.checkers.protocol.Message;
 import com.matkac.checkers.protocol.MessageType;
 
@@ -14,6 +16,7 @@ public class GameSession {
     private PlayerConnection black;
     private PlayerConnection current; // czyja jest kolej
     private SessionStatus status = SessionStatus.WAITING;
+    private Game game;
 
     public SessionStatus getStatus() {
         return status;
@@ -52,7 +55,8 @@ public class GameSession {
             return;
         }
         try {
-            MoveTextParser.parse(moveText); // tu później wejdzie silnik Kacpra
+            Move inGameMove = Move.parse(moveText); // Sprawdz tutaj cos takiego myslkalem ze najpierw parsujemy ten move
+            game.makeMove()
         } catch (IllegalArgumentException e) {
             player.send(new Message(MessageType.ERROR, e.getMessage()));
             return;
