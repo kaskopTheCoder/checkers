@@ -47,10 +47,12 @@ One line per message: `TYPE payload`.
 | Pattern | Where | Why |
 | --- | --- | --- |
 | Adapter | `PlayerConnection`, `SocketPlayerConnection` | session does not know about sockets, easy to test with a fake |
-| Facade | `Lobby`, `GameSession` | `ClientHandler` does not know how players are paired or how the engine works |
+| Facade | `Lobby`, `GameSession`, `Game` | `ClientHandler` does not know how players are paired or how the engine works |
 | State (simplified) | `SessionStatus` | moves accepted only while `PLAYING` |
 | Observer (simplified) | `GameSession.handleMove` | move and board go to both players (two fixed receivers) |
 | Factory | `MessageParser`, `BoardFactory` | text format and start position created in one place |
+| Chain of Responsibility| `MoveRule` | each rule validates its own move type |
+| Strategy | `RuleSet` | allows to change rules without doing changes in `Game` |
 | MVC / MVP | `GameView`, `ClientController`, `ServerConnection` | console can be replaced by a GUI |
 | Strategy | `RuleSet`, `MoveRule` | new rules can be added without changing `Game` |
 
