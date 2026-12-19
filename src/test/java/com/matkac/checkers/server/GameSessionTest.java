@@ -65,8 +65,8 @@ class GameSessionTest {
         FakeConnection black = new FakeConnection();
         startedSession(white, black);
 
-        assertEquals(new Message(MessageType.START, "WHITE"), white.last());
-        assertEquals(new Message(MessageType.START, "BLACK"), black.last());
+        assertEquals(new Message(MessageType.START, "WHITE"), white.lastOfType(MessageType.START));
+        assertEquals(new Message(MessageType.START, "BLACK"), black.lastOfType(MessageType.START));
     }
 
     @Test

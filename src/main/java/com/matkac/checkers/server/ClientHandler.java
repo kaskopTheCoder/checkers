@@ -17,7 +17,8 @@ import java.nio.charset.StandardCharsets;
  * Sends through the PlayerConnection adapter,
  * so game logic never touches the socket.
  * Only parses and passes messages on: rules are checked in GameSession.
- */public class ClientHandler implements Runnable {
+ */
+public class ClientHandler implements Runnable {
 
     private final Socket socket;
     private final Lobby lobby;

@@ -6,6 +6,12 @@ import com.matkac.checkers.core.model.Color;
 import com.matkac.checkers.core.model.Piece;
 import com.matkac.checkers.core.model.Position;
 
+/**
+ * Turns the board into one line of text that the server sends in a STATE message.
+ * Rows are separated by '|', because the protocol allows only one line per message.
+ * Symbols: [W] white piece, [B] black piece, [ ] empty dark tile, { } light tile.
+ * Pattern: none. It is a static helper, so the server logic stays free of formatting.
+ */
 public class BoardDrawer {
 
     public static String drawBoard(Board board) {
