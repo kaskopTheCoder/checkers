@@ -34,8 +34,12 @@ public class GameSession {
 
     private void start() {
         status = SessionStatus.PLAYING;
+        Message boardStateMessage = new Message(MessageType.STATE, BoardDrawer.drawBoard(game.getBoard()));
         white.send(new Message(MessageType.START, "WHITE"));
         black.send(new Message(MessageType.START, "BLACK"));
+
+        white.send(boardStateMessage);
+        black.send(boardStateMessage);
     }
 
     public synchronized void handleMove(PlayerConnection player, String moveText) {
