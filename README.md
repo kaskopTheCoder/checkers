@@ -2,7 +2,7 @@
 
 Client–server checkers (8x8) played in the console.
 Course: *Technologie programowania – 2026, Lista 4*.
-Repository: https://github.com/kaskopTheCoder/checkers/tree/mateusz
+Repository: https://github.com/kaskopTheCoder/checkers
 
 | Author | Part |
 | --- | --- |
@@ -54,7 +54,6 @@ One line per message: `TYPE payload`.
 | Chain of Responsibility| `MoveRule` | each rule validates its own move type |
 | Strategy | `RuleSet` | allows to change rules without doing changes in `Game` |
 | MVC / MVP | `GameView`, `ClientController`, `ServerConnection` | console can be replaced by a GUI |
-| Strategy | `RuleSet`, `MoveRule` | new rules can be added without changing `Game` |
 
 ## UML diagrams
 
